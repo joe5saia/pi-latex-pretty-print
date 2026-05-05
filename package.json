@@ -2,15 +2,25 @@
   "name": "pi-latex-pretty-print",
   "version": "0.1.0",
   "description": "Pi extension that pretty-prints lightweight LaTeX display equations in assistant output using Unicode terminal glyphs.",
-  "keywords": ["pi-package", "pi-extension", "latex", "math", "terminal"],
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "latex",
+    "math",
+    "terminal"
+  ],
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "check": "biome check --write --error-on-warnings . && tsc --noEmit",
+    "format": "biome format --write .",
+    "lint": "biome lint --error-on-warnings .",
     "test": "vitest run",
     "test:update-golden": "UPDATE_GOLDEN=1 vitest run",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.3.5",
     "@types/node": "^22.15.3",
     "sharp": "^0.33.5",
     "typescript": "^5.8.3",
@@ -20,6 +30,8 @@
     "@mariozechner/pi-coding-agent": "*"
   },
   "pi": {
-    "extensions": ["./extensions"]
+    "extensions": [
+      "./extensions"
+    ]
   }
 }

@@ -1,8 +1,8 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
 import extension from "../extensions/latex-pretty-print.ts";
 
 interface TextPart {
@@ -106,6 +106,6 @@ function escapeXml(value: string): string {
 		.replace(/&/g, "&amp;")
 		.replace(/</g, "&lt;")
 		.replace(/>/g, "&gt;")
-		.replace(/\"/g, "&quot;")
+		.replace(/"/g, "&quot;")
 		.replace(/'/g, "&apos;");
 }

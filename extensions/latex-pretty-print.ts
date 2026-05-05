@@ -258,7 +258,10 @@ function normalizeExpression(source: string): string {
 	output = output.replace(/\\operatorname\{([^}]*)\}/g, "$1");
 	output = output.replace(/\\log(?=[^A-Za-z]|$)/g, "log");
 	output = output.replace(/\\Delta(?=[^A-Za-z]|$)/g, "Δ");
-	output = output.replace(/\\([A-Za-z]+)(?=[^A-Za-z]|$)/g, (_match, name: string) => GREEK_AND_OPERATORS.get(name) ?? name);
+	output = output.replace(
+		/\\([A-Za-z]+)(?=[^A-Za-z]|$)/g,
+		(_match, name: string) => GREEK_AND_OPERATORS.get(name) ?? name,
+	);
 	output = output.replace(/_\{([^}]*)\}/g, (_match, value: string) => toScript(value, SUBSCRIPT_DIGITS));
 	output = output.replace(/\^\{([^}]*)\}/g, (_match, value: string) => toScript(value, SUPERSCRIPT_DIGITS));
 	output = output.replace(/_([A-Za-z0-9+\-=()])/g, (_match, value: string) => toScript(value, SUBSCRIPT_DIGITS));
@@ -269,7 +272,9 @@ function normalizeExpression(source: string): string {
 }
 
 function toScript(value: string, glyphs: ReadonlyMap<string, string>): string {
-	return Array.from(value).map((char) => glyphs.get(char) ?? char).join("");
+	return Array.from(value)
+		.map((char) => glyphs.get(char) ?? char)
+		.join("");
 }
 
 function visibleLength(value: string): number {
