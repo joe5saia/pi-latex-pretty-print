@@ -1,0 +1,13 @@
+{
+  "name": "pi-latex-pretty-print",
+  "version": "0.1.0",
+  "description": "Pi extension that pretty-prints lightweight LaTeX display equations in assistant output using Unicode terminal glyphs.",
+  "keywords": ["pi-package", "pi-extension", "latex", "math", "terminal"],
+  "license": "MIT",
+  "peerDependencies": {
+    "@mariozechner/pi-coding-agent": "*"
+  },
+  "pi": {
+    "extensions": ["./extensions"]
+  }
+}
