@@ -123,6 +123,26 @@ Toggle the extension in the current session:
 /latex-pretty off
 ```
 
+## Testing
+
+Run the golden end-to-end test suite:
+
+```bash
+npm test
+```
+
+The golden test loads the actual Pi extension, runs a mocked `message_end` event through it, and compares both text output and a rendered PNG golden image. Update goldens intentionally with:
+
+```bash
+npm run test:update-golden
+```
+
+Type-check with:
+
+```bash
+npm run typecheck
+```
+
 ## Limitations
 
 This extension intentionally avoids heavyweight dependencies like MathJax, TeX Live, image rendering, or terminal graphics protocols. It does not compile LaTeX; it only rewrites common math syntax to readable Unicode.

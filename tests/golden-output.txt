@@ -1,0 +1,25 @@
+Bare bracket display math:
+
+
+gₜ = Δ log(real incomeₜ)
+
+Standard display math:
+
+
+E = mc²
+
+Dollar display math:
+
+
+α + β ≤ γ
+
+Matrix/vector:
+
+
+yₜ = ⎡ inflationₜ          ⎤
+     ⎣ Δ log(real incomeₜ) ⎦
+
+Representative MathJax/TeX syntax corpus:
+
+
+(1)/(2) + √(x) + ∑ᵢ₌₁ⁿ i² + ∫₀^∞ e⁻x dx + ( (a)/(b) ) + ∇ f · ∂ₓ g

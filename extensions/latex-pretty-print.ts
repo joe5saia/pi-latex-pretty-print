@@ -49,6 +49,11 @@ const GREEK_AND_OPERATORS = new Map<string, string>([
 	["approx", "≈"],
 	["rightarrow", "→"],
 	["leftarrow", "←"],
+	["sum", "∑"],
+	["int", "∫"],
+	["prod", "∏"],
+	["partial", "∂"],
+	["nabla", "∇"],
 ]);
 
 const SUBSCRIPT_DIGITS = new Map<string, string>([
@@ -150,7 +155,7 @@ function isRecord(value: unknown): value is UnknownRecord {
 	return typeof value === "object" && value !== null;
 }
 
-function prettyPrintLatex(text: string): string {
+export function prettyPrintLatex(text: string): string {
 	const segments = parseSegments(text);
 	if (!segments.some((segment) => segment.kind === "math")) return text;
 
@@ -245,11 +250,15 @@ function renderBmatrix(source: string): string | undefined {
 
 function normalizeExpression(source: string): string {
 	let output = source.trim();
+	output = output.replace(/\\left\s*/g, "");
+	output = output.replace(/\\right\s*/g, "");
+	output = output.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)");
+	output = output.replace(/\\sqrt\{([^{}]+)\}/g, "√($1)");
 	output = output.replace(/\\text\{([^}]*)\}/g, "$1");
 	output = output.replace(/\\operatorname\{([^}]*)\}/g, "$1");
-	output = output.replace(/\\log\b/g, "log");
-	output = output.replace(/\\Delta\b/g, "Δ");
-	output = output.replace(/\\([A-Za-z]+)\b/g, (_match, name: string) => GREEK_AND_OPERATORS.get(name) ?? name);
+	output = output.replace(/\\log(?=[^A-Za-z]|$)/g, "log");
+	output = output.replace(/\\Delta(?=[^A-Za-z]|$)/g, "Δ");
+	output = output.replace(/\\([A-Za-z]+)(?=[^A-Za-z]|$)/g, (_match, name: string) => GREEK_AND_OPERATORS.get(name) ?? name);
 	output = output.replace(/_\{([^}]*)\}/g, (_match, value: string) => toScript(value, SUBSCRIPT_DIGITS));
 	output = output.replace(/\^\{([^}]*)\}/g, (_match, value: string) => toScript(value, SUPERSCRIPT_DIGITS));
 	output = output.replace(/_([A-Za-z0-9+\-=()])/g, (_match, value: string) => toScript(value, SUBSCRIPT_DIGITS));

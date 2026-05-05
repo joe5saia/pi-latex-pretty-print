@@ -4,6 +4,18 @@
   "description": "Pi extension that pretty-prints lightweight LaTeX display equations in assistant output using Unicode terminal glyphs.",
   "keywords": ["pi-package", "pi-extension", "latex", "math", "terminal"],
   "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:update-golden": "UPDATE_GOLDEN=1 vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "sharp": "^0.33.5",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  },
   "peerDependencies": {
     "@mariozechner/pi-coding-agent": "*"
   },
